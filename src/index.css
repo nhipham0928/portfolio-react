@@ -645,6 +645,145 @@ body.light-mode .project-tags span {
   font-weight: 600;
 }
 
+/* Khung lọc & tìm kiếm Project */
+.project-filter-box {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin-bottom: 2.5rem;
+  padding: 1.5rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 20px;
+  background: var(--color-card);
+  box-shadow: 0 8px 24px var(--card-shadow);
+}
+
+.project-search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.search-icon {
+  position: absolute;
+  left: 1rem;
+  color: var(--color-accent);
+  pointer-events: none;
+}
+
+.project-search-input {
+  width: 100%;
+  padding: 0.85rem 2.75rem 0.85rem 2.85rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-input);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-search-input::placeholder {
+  color: var(--color-muted);
+  opacity: 0.65;
+}
+
+.project-search-input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--blob-glow);
+}
+
+.search-clear-btn {
+  position: absolute;
+  right: 0.75rem;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.search-clear-btn:hover {
+  background: var(--color-border);
+  color: var(--color-text);
+}
+
+.project-filter-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.filter-pill {
+  padding: 0.45rem 1rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-accent);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-pill:hover {
+  border-color: var(--color-accent);
+  background: var(--color-card-hover);
+}
+
+.filter-pill.active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--btn-text);
+}
+
+body.light-mode .filter-pill {
+  background: #f0f9ff;
+  border-color: #bae6fd;
+  color: #0369a1;
+}
+
+body.light-mode .filter-pill:hover {
+  border-color: var(--color-accent);
+}
+
+body.light-mode .filter-pill.active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
+}
+
+/* Làm nổi bật tag đang được lọc ngay trên thẻ project */
+.project-tags span.highlight {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--btn-text);
+}
+
+/* Giao diện khi không tìm thấy project phù hợp */
+.projects-empty {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  border: 1.5px dashed var(--color-border);
+  border-radius: 20px;
+  background: var(--color-card);
+  color: var(--color-muted);
+}
+
+.projects-empty p {
+  margin: 0 0 1.2rem;
+  font-size: 1rem;
+}
+
 /* GitHub Live Repos Block */
 .github-repos-wrapper {
   margin-top: 4rem;

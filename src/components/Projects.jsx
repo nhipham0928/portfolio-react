@@ -1,4 +1,5 @@
-import GithubRepos from './GithubRepos';
+import { useState, useMemo } from 'react';
+import TagFilter from './TagFilter';
 
 const PROJECTS = [
   {
@@ -40,39 +41,89 @@ const PROJECTS = [
 ];
 
 export default function Projects() {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedTag, setSelectedTag] = useState(null);
+
+  const allTags = useMemo(() => {
+    const tagSet = new Set();
+    PROJECTS.forEach((pj) => pj.tags.forEach((tag) => tagSet.add(tag)));
+    return Array.from(tagSet);
+  }, []);
+
+  const filteredProjects = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+
+    return PROJECTS.filter((pj) => {
+      const matchesTag = !selectedTag || pj.tags.includes(selectedTag);
+
+      const matchesSearch =
+        !query ||
+        pj.title.toLowerCase().includes(query) ||
+        pj.description.toLowerCase().includes(query) ||
+        pj.tags.some((tag) => tag.toLowerCase().includes(query));
+
+      return matchesTag && matchesSearch;
+    });
+  }, [searchQuery, selectedTag]);
+
+  const handleReset = () => {
+    setSearchQuery('');
+    setSelectedTag(null);
+  };
+
   return (
     <section id="projects" className="projects-section">
       <div className="section-heading">
         <h2>Projects</h2>
       </div>
 
-      <div className="projects-showcase">
-        {PROJECTS.map((pj) => (
-          <a
-            key={pj.number}
-            href={pj.link}
-            className="project-card"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div className="project-image">
-              <img src={pj.image} alt={pj.alt} loading="lazy" decoding="async" />
-            </div>
-            <div className="project-info">
-              <p className="project-number">{pj.number}</p>
-              <h3>{pj.title}</h3>
-              <p className="project-description">{pj.description}</p>
-              <div className="project-tags">
-                {pj.tags.map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
-              </div>
-            </div>
-          </a>
-        ))}
-      </div>
+      <TagFilter
+        tags={allTags}
+        selectedTag={selectedTag}
+        onSelectTag={setSelectedTag}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+      />
 
-      <GithubRepos username="nhipham0928" />
+      {filteredProjects.length > 0 ? (
+        <div className="projects-showcase">
+          {filteredProjects.map((pj) => (
+            <a
+              key={pj.number}
+              href={pj.link}
+              className="project-card"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div className="project-image">
+                <img src={pj.image} alt={pj.alt} loading="lazy" decoding="async" />
+              </div>
+              <div className="project-info">
+                <p className="project-number">{pj.number}</p>
+                <h3>{pj.title}</h3>
+                <p className="project-description">{pj.description}</p>
+                <div className="project-tags">
+                  {pj.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className={selectedTag === tag ? 'highlight' : ''}
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div className="projects-empty">
+          <p>No projects found matching your filter.</p>
+          <button type="button" className="button" onClick={handleReset}>
+            Reset filter
+          </button>
+        </div>
+      )}
     </section>
   );
 }
