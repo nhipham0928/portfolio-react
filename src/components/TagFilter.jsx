@@ -1,6 +1,5 @@
 import { useState, useMemo } from 'react';
 import TagFilter from './TagFilter';
-import GithubRepos from './GithubRepos';
 
 const PROJECTS = [
   {
